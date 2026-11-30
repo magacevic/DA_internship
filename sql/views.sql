@@ -140,3 +140,103 @@ from	gold.FactCityMarketMetrics m left join monthly_order_metrics o
 
 select *
 from gold.vw_market_effect
+
+--my personal views
+
+--How does a certain age group affect revenue
+create or alter view gold.vw_revenue_by_age_group as
+select	p.age_group,
+		count(distinct p.person_id) as number_of_customers,
+		count(f.order_id) as number_of_orders,
+		sum(f.order_amount_eur) as revenue
+from	gold.FactOrder f inner join gold.DimPeople p on f.customer_id = p.person_id and p.person_type = 'Customer'
+group by p.age_group;
+
+select *
+from gold.vw_revenue_by_age_group
+order by revenue desc;
+
+--How does city population affect unemployment
+
+create or alter view gold.vw_population_unemployment as
+
+select
+    c.city_id,
+    c.city_name,
+    c.country,
+    c.population,
+    c.size_category,
+    f.month_date,
+    f.unemployment_rate_percent,
+    f.avg_order_value_eur,
+    f.active_customers_count
+
+from gold.FactCityMarketMetrics f
+
+inner join gold.DimCities c
+    on f.city_id = c.city_id;
+
+select *
+from gold.vw_population_unemployment;
+
+--Which gender rates the highest
+create or alter view gold.vw_rating_by_gender as
+
+select
+    p.gender,
+    count(f.customer_rating) as number_of_ratings,
+    avg(f.customer_rating) as average_customer_rating,
+    count(distinct f.customer_id) as number_of_customers
+from gold.FactOrder f
+inner join gold.DimPeople p
+    on f.customer_id = p.person_id
+where
+    p.person_type = 'Customer'
+    and f.customer_rating is not null
+group by
+    p.gender;
+
+select *
+from gold.vw_rating_by_gender
+order by average_customer_rating desc;
+
+--Do deliveries take longer to deliver on weekend and how to weekends affect revenue
+
+create or alter view gold.vw_weekend_vs_weekday as
+
+select
+    d.is_weekend,
+    count(f.order_id) as number_of_orders,
+    avg(cast(f.delivery_time_minutes as float)) as average_delivery_time,
+    sum(f.order_amount_eur) as total_revenue,
+    avg(f.order_amount_eur) as average_order_value
+from gold.FactOrder f
+inner join gold.DimDate d
+    on f.order_datetime = d.date_id
+group by
+    d.is_weekend;
+
+select *
+from gold.vw_weekend_vs_weekday
+
+--Do restaurants who offer more dishes earn more money
+create or alter view gold.vw_dishes_vs_revenue as
+
+select
+    r.restaurant_id,
+    r.restaurant_name,
+    r.number_of_dishes,
+    count(f.order_id) as number_of_orders,
+    sum(f.order_amount_eur) as total_revenue,
+    avg(f.order_amount_eur) as average_order_value
+from gold.DimRestaurant r
+inner join gold.FactOrder f
+    on r.restaurant_id = f.restaurant_id
+group by
+    r.restaurant_id,
+    r.restaurant_name,
+    r.number_of_dishes;
+
+select *
+from gold.vw_dishes_vs_revenue
+order by total_revenue desc;
