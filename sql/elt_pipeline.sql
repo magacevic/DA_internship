@@ -31,3 +31,20 @@ end;
 go
 
 exec dbo.run_elt_pipeline;
+
+select
+    s.name as schema_name,
+    t.name as table_name,
+    sum(p.rows) as row_count
+from sys.tables t
+join sys.schemas s
+    on t.schema_id = s.schema_id
+join sys.partitions p
+    on t.object_id = p.object_id
+where p.index_id in (0, 1)
+group by
+    s.name,
+    t.name
+order by
+    s.name,
+    t.name;

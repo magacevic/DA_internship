@@ -10,7 +10,9 @@ command = [
     "-d", "FoodMarket",
     "-E",
     "-i", sql_script,
-    "-b"
+    "-b",
+    "-W",
+    "-s", "|"
 ]
 
 try:
