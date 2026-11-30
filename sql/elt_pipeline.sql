@@ -1,7 +1,7 @@
 USE FoodMarket;
 GO
 
-create or alter procedure dbo.run_etl_pipeline
+create or alter procedure dbo.run_elt_pipeline
 as
 begin
 	set nocount on;
@@ -30,4 +30,4 @@ begin
 end;
 go
 
-exec dbo.run_etl_pipeline;
+exec dbo.run_elt_pipeline;
