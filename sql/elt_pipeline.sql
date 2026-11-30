@@ -24,7 +24,7 @@ begin
 	end try
 	begin catch
 		
-		print 'ETL pipeline failed';
+		print 'ELT pipeline failed';
 		throw;
 	end catch
 end;
