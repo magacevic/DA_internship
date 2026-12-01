@@ -68,6 +68,14 @@ create table gold.FactCityMarketMetrics(
 	constraint PK_FactCityMarketMetrics primary key (city_id, month_date)
 );
 
+alter table gold.FactCityMarketMetrics
+add total_orders_count smallint;
+
+exec sp_rename
+    'gold.FactCityMarketMetrics.total_orders_count',
+    'total_orders_count_market_metrics',
+    'COLUMN';
+
 create table gold.FactOrder_item(
 	order_item_id int primary key not null,
 	order_id int not null,
@@ -99,6 +107,11 @@ create table gold.FactOrder(
 	delivery_time_minutes int,
 	average_rating float
 );
+
+exec sp_rename
+    'gold.FactOrder.total_orders_count',
+    'total_orders_count_restaurants',
+    'COLUMN';
 
 alter table gold.FactOrder
 drop column total_transactions;

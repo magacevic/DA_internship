@@ -192,7 +192,8 @@ begin
         avg_delivery_time_minutes,
         active_customers_count,
         active_restaurants_count,
-        delivery_cost_per_km_eur
+        delivery_cost_per_km_eur,
+		total_orders_count_market_metrics
     )
     select
         city_id,
@@ -203,7 +204,8 @@ begin
         avg_delivery_time_minutes,
         active_customers_count,
         active_restaurants_count,
-        delivery_cost_per_km_eur
+        delivery_cost_per_km_eur,
+		total_orders_count
     from silver.city_market_metrics;
 
 
@@ -217,7 +219,7 @@ begin
         owner_id,
         customer_rating,
         order_datetime,
-        total_orders_count,
+        total_orders_count_restaurants,
         order_amount_eur,
         delivery_fee_eur,
         discount_eur,
