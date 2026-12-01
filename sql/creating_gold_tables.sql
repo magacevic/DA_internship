@@ -21,6 +21,9 @@ create table gold.DimRestaurant(
 	opening_year int
 );
 
+alter table gold.DimRestaurant
+drop column total_orders_count;
+
 ALTER TABLE gold.DimRestaurant
 ADD CONSTRAINT FK_DimRestaurant_DimCuisineCategory
 FOREIGN KEY (cuisine_category_id)

@@ -103,7 +103,6 @@ begin
         city_id,
         restaurant_name,
         cuisine_category_id,
-        total_orders_count,
         number_of_dishes,
         is_active,
         opening_year
@@ -114,7 +113,6 @@ begin
         city_id,
         restaurant_name,
         cuisine_category_id,
-        total_orders_count,
         number_of_dishes,
         is_active,
         opening_year
