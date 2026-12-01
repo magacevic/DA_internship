@@ -9,7 +9,7 @@ select customer_id, count(order_id) as number_of_orders,
 from gold.FactOrder
 group by customer_id
 having 
-	   count(order_id) >= 10 and avg(order_amount_eur) > 50
+	   count(order_id) >= 10 and avg(order_amount_eur) > 20
 
 select *
 from gold.vw_customer_order_summary
@@ -148,13 +148,14 @@ create or alter view gold.vw_revenue_by_age_group as
 select	p.age_group,
 		count(distinct p.person_id) as number_of_customers,
 		count(f.order_id) as number_of_orders,
-		sum(f.order_amount_eur) as revenue
+		sum(f.order_amount_eur) as revenue,
+		sum(f.order_amount_eur) / count(distinct p.person_id) average_spending
 from	gold.FactOrder f inner join gold.DimPeople p on f.customer_id = p.person_id and p.person_type = 'Customer'
 group by p.age_group;
 
 select *
 from gold.vw_revenue_by_age_group
-order by revenue desc;
+order by average_spending desc;
 
 --How does city population affect unemployment
 
