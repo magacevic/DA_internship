@@ -4,13 +4,13 @@ import matplotlib.pyplot as plt
 import os
 import seaborn as sns
 
-cities = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\druga_sedmica\files\cities.csv")
-people = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\druga_sedmica\files\people.csv")
-restaurants = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\druga_sedmica\files\restaurants.csv")
-orders = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\druga_sedmica\files\orders_with_nulls.csv")
-dishes = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\druga_sedmica\files\dishes.csv")
-order_items = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\druga_sedmica\files\order_items.csv")
-city_market_metrics = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\druga_sedmica\files\city_market_metrics_with_nulls.csv")
+cities = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\DA_internship\csv_files\cities.csv")
+people = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\DA_internship\csv_files\people.csv")
+restaurants = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\DA_internship\csv_files\restaurants.csv")
+orders = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\DA_internship\csv_files\orders_with_nulls.csv")
+dishes = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\DA_internship\csv_files\dishes.csv", encoding='cp1252')
+order_items = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\DA_internship\csv_files\order_items.csv")
+city_market_metrics = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\DA_internship\csv_files\city_market_metrics_with_nulls.csv")
 
 #Value counts for spicy meals
 dishes['is_spicy'].value_counts().plot(kind = "bar")
