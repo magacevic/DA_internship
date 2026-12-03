@@ -257,3 +257,9 @@ group by
 
 select *
 from gold.vw_people_by_city_gender
+
+create or alter view gold.vw_dish_popularity as
+select	dish_name,
+		price_eur,
+		popularity_score
+from	gold.DimDish;

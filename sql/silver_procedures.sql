@@ -43,25 +43,39 @@ begin
 
     -- dishes
     truncate table silver.dishes;
+	--certain dish names appear to have multiple different prices, clearing those particular dishes from bronze to silver pipeline, putting an average of all those prices
 
-    insert into silver.dishes(
-        dish_id,
-        dish_name,
-        cuisine_category_id,
-        price_eur,
-        is_vegetarian,
-        is_spicy,
-        popularity_score
-    )
-    select
-        try_cast(dish_id as smallint),
-        trim(dish_name),
-        try_cast(cuisine_category_id as tinyint),
-        try_cast(price_eur as decimal(10,2)),
-        try_cast(is_vegetarian as bit),
-        try_cast(is_spicy as bit),
-        try_cast(popularity_score as float)
-    from bronze.dishes;
+	with dish_prices as (
+		select
+			trim(dish_name) as dish_name,
+			count(distinct try_cast(price_eur as decimal(10,2))) as number_of_prices,
+			round(avg(try_cast(price_eur as decimal(10,2))), 2) as average_price
+		from bronze.dishes
+		group by trim(dish_name)
+	)
+	insert into silver.dishes(
+		dish_id,
+		dish_name,
+		cuisine_category_id,
+		price_eur,
+		is_vegetarian,
+		is_spicy,
+		popularity_score
+	)
+	select
+		try_cast(b.dish_id as smallint),
+		trim(b.dish_name),
+		try_cast(b.cuisine_category_id as tinyint),
+		case
+			when dp.number_of_prices > 1 then dp.average_price
+			else try_cast(b.price_eur as decimal(10,2))
+		end as price_eur,
+		try_cast(b.is_vegetarian as bit),
+		try_cast(b.is_spicy as bit),
+		try_cast(b.popularity_score as float)
+	from bronze.dishes b
+	inner join dish_prices dp
+		on trim(b.dish_name) = dp.dish_name;
 
 
     -- order items
