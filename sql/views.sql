@@ -241,3 +241,19 @@ group by
 select *
 from gold.vw_dishes_vs_revenue
 order by total_revenue desc;
+
+create or alter view gold.vw_people_by_city_gender as
+select
+    c.city_name,
+    p.gender,
+    count(distinct p.person_id) as number_of_people
+from gold.DimPeople p
+inner join gold.DimCities c
+    on p.city_id = c.city_id
+where p.person_type = 'Customer'
+group by
+    c.city_name,
+    p.gender;
+
+select *
+from gold.vw_people_by_city_gender
