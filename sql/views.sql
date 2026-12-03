@@ -263,3 +263,12 @@ select	dish_name,
 		price_eur,
 		popularity_score
 from	gold.DimDish;
+
+create or alter view gold.vw_cuisine_popularity as
+select cc.cuisine_name, count(distinct f.order_id) as number_of_orders 
+from gold.FactOrder f inner join gold.DimRestaurant r on f.restaurant_id = r.restaurant_id
+	inner join gold.DimCuisineCategory cc on r.cuisine_category_id = cc.cuisine_category_id
+group by cc.cuisine_name;
+
+select *
+from gold.vw_cuisine_popularity
