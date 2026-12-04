@@ -12,7 +12,8 @@ order_items = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\DA_internship\csv_file
 city_market_metrics = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\DA_internship\csv_files\city_market_metrics_with_nulls.csv")
 
 #Correlation matrix for restaurants and its numeric features
-
+#Cuisine category id is not importand but it is kept
+#very low correlation due to AI generated data
 restaurant_analysis = restaurants[['cuisine_category_id', 'total_orders_count', 'number_of_dishes', 'average_rating']]
 correlation_matrix_r = restaurant_analysis.corr()
 
@@ -23,7 +24,7 @@ plt.tight_layout()
 plt.show()
 
 #Correlaion matrix for numeric features within City Market Metrics table
-
+#Slighlty higher correlation between average order value and inflation rate
 city_mm_analysis = city_market_metrics[['avg_order_value_eur', 'total_orders_count', 'inflation_rate_percent', 'avg_delivery_time_minutes', 'delivery_cost_per_km_eur']]
 correlation_matrix_cmm = city_mm_analysis.corr()
 
@@ -34,7 +35,7 @@ plt.tight_layout()
 plt.show()
 
 #Correlation matrix for numeric features for ordes
-
+#delivery fee and order amount are correlated but there is no exact pattern, as delivery fee is not always proportional to order amount
 orders_analysis = orders[['order_amount_eur', 'delivery_fee_eur', 'discount_eur', 'delivery_time_minutes', 'customer_rating']]
 correlation_matrix_o = orders_analysis.corr()
 
@@ -45,7 +46,8 @@ plt.tight_layout()
 plt.show()
 
 #Correlation matrix for numeric features for dishes
-
+#Cuisine category id is not importand
+#Low correlation among data
 dishes_analysis = dishes[['cuisine_category_id', 'popularity_score', 'price_eur']]
 correlation_matrix_d = dishes_analysis.corr()
 
@@ -56,7 +58,7 @@ plt.tight_layout()
 plt.show()
 
 #Merging table Cities with City Market Metrics to showcase further correlation within atributes
-
+#Correlation between population and unemployment rate is negative, which is expected, as bigger cities have more job opportunities
 merged_df = pd.merge(cities, city_market_metrics, on='city_id', how='left')
 #print(merged_df.columns)
 useful_features = merged_df[['population', 'avg_order_value_eur', 'inflation_rate_percent', 'unemployment_rate_percent']]
@@ -68,7 +70,7 @@ plt.tight_layout()
 plt.show()
 
 #Scatterplot regarding population and unemployment rate
-
+#Not very helpful, but it is expected that bigger cities have lower unemployment rate
 plt.figure(figsize=(9,6))
 sns.scatterplot(data = merged_df, x='population', y='unemployment_rate_percent')
 plt.title('Population vs Unemployment Rate')
@@ -77,7 +79,7 @@ plt.ylabel('Unemployment Rate (%)')
 plt.show()
 
 #Scatter plot regarding dish prices and popularity
-
+#All over the place
 plt.figure(figsize=(9,6))
 sns.scatterplot(data = dishes, x='price_eur', y='popularity_score')
 plt.title('Popularity and prices')

@@ -1,5 +1,5 @@
 import subprocess
-
+#I previously created a sql script that executes the ELT pipeline, so I will use it here to execute the pipeline
 sql_script = r"C:\Users\masa.gacevic\Desktop\DA_internship\sql\elt_pipeline.sql"
 
 server = "OMEGAPG-PC-1610"

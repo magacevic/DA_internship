@@ -13,6 +13,7 @@ order_items = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\DA_internship\csv_file
 city_market_metrics = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\DA_internship\csv_files\city_market_metrics_with_nulls.csv")
 
 #Value counts for spicy meals
+#How many spicy meals are there in the dataset
 dishes['is_spicy'].value_counts().plot(kind = "bar")
 plt.title("Distribution of spicy dishes")
 plt.xlabel("Is spicy")
@@ -20,6 +21,7 @@ plt.ylabel("Number of dishes")
 plt.show()
 
 #box plot in order to analyse dish price 
+#Finding outliers in dish prices, helped later
 plt.figure(figsize=(6,4))
 sns.boxplot(data = dishes, x = 'price_eur')
 plt.title('Distribution of dish prices')
@@ -27,13 +29,14 @@ plt.xlabel('Dish Price in eurs')
 plt.show()
 
 #box plot fr order amount in eur
+#Outliers in order amounts, helped later
 plt.figure(figsize=(6,4))
 sns.boxplot(data = orders, x = 'order_amount_eur')
 plt.title('Distribution of order amounts in eur')
 plt.xlabel('Price in eurs')
 plt.show()
 
-
+#Detecting outliers using IQR method
 def IQR(data, features):
     iqr_results = pd.DataFrame(0.0, dtype = 'float64', index = features, columns = ['min', 'lower', 'num_below_lower', 'max', 'upper', 'num_above_upper'])
     for name in features:

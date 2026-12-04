@@ -16,14 +16,14 @@ merged['population'] = np.log1p(merged['population']) #because of a large gap be
 from sklearn.preprocessing import StandardScaler
 
 X = merged[numeric_attributes]
-
+#Standardize the data to have mean=0 and variance=1, to make k-means more effective
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 
 from sklearn.metrics import silhouette_samples, silhouette_score
-
+#Used silhouette score to evaluate the quality of clustering. The silhouette score ranges from -1 to 1, where a higher value indicates better-defined clusters.
 ks = range(2,11)
-inits = ['random', 'k-means++']
+inits = ['random', 'k-means++'] #2 different initialization methods for k-means clustering: 'random' and 'k-means++'
 results = []
 
 for k in ks:
@@ -54,7 +54,7 @@ for label in range(6):
 
     plt.scatter(cluster['average_rating'],cluster['total_orders_count'],label=f'Cluster {label}',alpha=0.7)
 
-centroids = pd.DataFrame(scaler.inverse_transform(kmeans.cluster_centers_),columns=numeric_attributes)
+centroids = pd.DataFrame(scaler.inverse_transform(kmeans.cluster_centers_),columns=numeric_attributes) #inverting the scaling to get the original values of centroids
 
 centroids['cluster'] = range(6)
 centroids.to_csv("restaurant_centroids.csv", index=False)

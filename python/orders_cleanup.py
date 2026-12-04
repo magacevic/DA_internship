@@ -2,6 +2,8 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
+#As the data is not very correlated the linear regression method did not give good results, so it was decided to clean the data and remove null values in order to get better results
+
 orders = pd.read_csv("../files/orders.csv")
 print(orders.head())
 print(orders.isna().sum())

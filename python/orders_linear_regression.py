@@ -3,8 +3,9 @@ import pandas as pd
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import GridSearchCV
 from sklearn.linear_model import LinearRegression
-
+#This py file ended up not being used, as it was decided to use simpler approach, as the data is not very complex and not very correlated
 orders = pd.read_csv("../files/orders.csv")
+#Only couple of values missing. They were removed
 orders = orders[orders['delivery_fee_eur'].notna()]
 print(orders.shape)
 print(orders.isna().sum())
@@ -30,12 +31,12 @@ X = orders_nothing_missing[features]
 y = orders_nothing_missing['customer_rating']
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.8, stratify=y, random_state=42)
-
+#scaled data for LR
 scaler = StandardScaler()
 
 X_train_scaled = scaler.fit_transform(X_train)
 X_test_scaled = scaler.transform(X_test)
-
+#Used metrics to evaluate the model performance
 results = pd.DataFrame(
     columns=['Model', 'MAE', 'RMSE', 'R2']
 )
@@ -54,14 +55,14 @@ def evaluate_model(model_name, y_test, y_pred):
         'R2': r2
     }
 
-#linearna regresija + not standardized 
+#LR + not standardized 
 model1 = LinearRegression()
 model1.fit(X_train, y_train)
 y_pred1 = model1.predict(X_test)
 
 results.loc[len(results)] = evaluate_model('Linear Regression, not standardized', y_test, y_pred1)
 
-#Linearna regresija + standardized 
+#LR + standardized 
 model2 = LinearRegression()
 model2.fit(X_train_scaled, y_train)
 y_pred2 = model2.predict(X_test_scaled)
@@ -72,7 +73,7 @@ results.loc[len(results)] = evaluate_model('Linear Regression, standardized', y_
 
 from sklearn.linear_model import Ridge
 model3 = Ridge()
-
+#Optimized alpha hyperparameter for Ridge regression using GridSearchCV
 param_grid = {'alpha' : [0.01, 0.1, 1, 10, 100]}
 
 model_possibilities = GridSearchCV(estimator=model3, param_grid=param_grid, cv=5, scoring='neg_mean_squared_error')
