@@ -44,6 +44,8 @@ print(results.sort_values(by='silhouette', ascending=False))
 kmeans = KMeans(n_clusters=6, init='k-means++', n_init=10, random_state=42)
 merged['cluster'] = kmeans.fit_predict(X_scaled)
 
+merged[['restaurant_id', 'restaurant_name', 'city_name', 'total_orders_count', 'average_rating', 'number_of_dishes', 'population', 'cluster']].to_csv("restaurant_clusters.csv", index=False)
+
 plt.figure(figsize=(10, 7))
 
 for label in range(6):
@@ -52,6 +54,9 @@ for label in range(6):
     plt.scatter(cluster['average_rating'],cluster['total_orders_count'],label=f'Cluster {label}',alpha=0.7)
 
 centroids = pd.DataFrame(scaler.inverse_transform(kmeans.cluster_centers_),columns=numeric_attributes)
+
+centroids['cluster'] = range(6)
+centroids.to_csv("restaurant_centroids.csv", index=False)
 
 plt.scatter(centroids['average_rating'],centroids['total_orders_count'],color='black',marker='X',s=150,label='Centroids')
 

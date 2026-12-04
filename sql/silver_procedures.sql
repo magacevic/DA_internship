@@ -49,7 +49,8 @@ begin
 		select
 			trim(dish_name) as dish_name,
 			count(distinct try_cast(price_eur as decimal(10,2))) as number_of_prices,
-			round(avg(try_cast(price_eur as decimal(10,2))), 2) as average_price
+			round(avg(try_cast(price_eur as decimal(10,2))), 2) as average_price,
+			round(avg(try_cast(popularity_score as float)), 2) as average_popularity_score
 		from bronze.dishes
 		group by trim(dish_name)
 	)
@@ -72,7 +73,7 @@ begin
 		end as price_eur,
 		try_cast(b.is_vegetarian as bit),
 		try_cast(b.is_spicy as bit),
-		try_cast(b.popularity_score as float)
+		dp.average_popularity_score
 	from bronze.dishes b
 	inner join dish_prices dp
 		on trim(b.dish_name) = dp.dish_name;
