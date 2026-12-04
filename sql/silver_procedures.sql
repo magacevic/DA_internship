@@ -43,7 +43,7 @@ begin
 
     -- dishes
     truncate table silver.dishes;
-	--certain dish names appear to have multiple different prices, clearing those particular dishes from bronze to silver pipeline, putting an average of all those prices
+	--certain dish names appear to have multiple different prices but they are a part of different restaurants
 
 	insert into silver.dishes(
 		dish_id,

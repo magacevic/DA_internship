@@ -8,7 +8,7 @@ begin
     set nocount on;
 
     --------------------------------------------------
-    -- 1. brisanje fact tabela
+    -- 1. using delete from due to fk dependencies
     --------------------------------------------------
 
     delete from gold.FactOrder_item;
@@ -17,7 +17,7 @@ begin
 
 
     --------------------------------------------------
-    -- 2. brisanje dimenzija
+    -- 2. using delete from as opposed to truncate
     --------------------------------------------------
 
     delete from gold.DimRestaurant;
@@ -29,7 +29,7 @@ begin
 
 
     --------------------------------------------------
-    -- 3. punjenje dimenzija bez zavisnosti
+    -- 3. filling in values
     --------------------------------------------------
 
     -- dimcuisinecategory
@@ -93,7 +93,7 @@ begin
 
 
     --------------------------------------------------
-    -- 4. punjenje dimenzija koje zavise od drugih
+    -- 4. filling in tables that have dependencies
     --------------------------------------------------
 
     -- dimrestaurant
@@ -177,7 +177,7 @@ begin
 
 
     --------------------------------------------------
-    -- 5. punjenje fact tabela
+    -- 5. fact tables fill
     --------------------------------------------------
 
     -- factcitymarketmetrics

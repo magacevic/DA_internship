@@ -8,7 +8,7 @@ begin
 	set nocount on;
 
 	declare @sql nvarchar(max);
-
+	--truncating tables for rerunning
 	truncate table bronze.cities;
 	truncate table bronze.city_market_metrics;
 	truncate table bronze.cuisine_categories;
@@ -32,9 +32,9 @@ begin
 			tablock
 		);';
 	exec sp_executesql @sql;
-
+	--check again
 	set @sql = '
-		bulk insert bronze.dishes
+		bulk insert bronze.dishes 
 		from ''' + concat(@folder_path, '\dishes.csv') + '''
 		with
 		(
