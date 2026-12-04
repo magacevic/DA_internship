@@ -45,6 +45,7 @@ kmeans = KMeans(n_clusters=6, init='k-means++', n_init=10, random_state=42)
 merged['cluster'] = kmeans.fit_predict(X_scaled)
 
 merged[['restaurant_id', 'restaurant_name', 'city_name', 'total_orders_count', 'average_rating', 'number_of_dishes', 'population', 'cluster']].to_csv("restaurant_clusters.csv", index=False)
+restaurant_clusters = merged.copy()
 
 plt.figure(figsize=(10, 7))
 
