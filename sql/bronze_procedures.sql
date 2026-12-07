@@ -29,6 +29,7 @@ begin
 			fieldterminator = '','',
 			rowterminator = ''0x0a'',
 			codepage = ''65001'',
+			--batchsize = 10000,
 			tablock
 		);';
 	exec sp_executesql @sql;
@@ -42,6 +43,7 @@ begin
 			fieldterminator = '','',
 			rowterminator = ''0x0a'',
 			codepage = ''65001'',
+			--batchsize = 10000,
 			tablock
 		);';
 	exec sp_executesql @sql;
@@ -55,6 +57,7 @@ begin
 			fieldterminator = '','',
 			rowterminator = ''0x0a'',
 			codepage = ''65001'',
+			--batchsize = 10000,
 			tablock
 		);';
 	exec sp_executesql @sql;
@@ -68,6 +71,7 @@ begin
 			fieldterminator = '','',
 			rowterminator = ''0x0a'',
 			codepage = ''65001'',
+			--batchsize = 10000,
 			tablock
 		);';
 	exec sp_executesql @sql;
@@ -81,6 +85,7 @@ begin
 			fieldterminator = '','',
 			rowterminator = ''0x0a'',
 			codepage = ''65001'',
+			--batchsize = 10000,
 			tablock
 		);';
 	exec sp_executesql @sql;
@@ -94,6 +99,7 @@ begin
 			fieldterminator = '','',
 			rowterminator = ''0x0a'',
 			codepage = ''65001'',
+			--batchsize = 10000,
 			tablock
 		);';
 	exec sp_executesql @sql;
@@ -107,6 +113,7 @@ begin
 			fieldterminator = '','',
 			rowterminator = ''0x0a'',
 			codepage = ''65001'',
+			--batchsize = 10000,
 			tablock
 		);';
 	exec sp_executesql @sql;
@@ -120,6 +127,7 @@ begin
 			fieldterminator = '','',
 			rowterminator = ''0x0a'',
 			codepage = ''65001'',
+			--batchsize = 10000,
 			tablock
 		);';
 	exec sp_executesql @sql;
