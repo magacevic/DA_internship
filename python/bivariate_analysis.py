@@ -86,3 +86,13 @@ plt.title('Popularity and prices')
 plt.xlabel('Popularity')
 plt.ylabel('Prices in eur')
 plt.show()
+
+customer_analysis = orders.groupby('customer_id').agg(total_orders = ('order_id', 'nunique'), avg_delivery_time = ('delivery_time_minutes', 'mean')).reset_index()
+customer_analysis = customer_analysis.dropna(subset=['total_orders', 'avg_delivery_time'])
+
+print(customer_analysis.head())
+
+correlation = customer_analysis['total_orders'].corr(customer_analysis['avg_delivery_time'], method='pearson')
+
+print(f"Number of customers: {len(customer_analysis)}")
+print(f"Pearson correlation: {correlation:.4f}")
