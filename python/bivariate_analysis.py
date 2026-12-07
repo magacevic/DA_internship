@@ -1,98 +1,245 @@
 import pandas as pd
-import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
+from pathlib import Path
 
-cities = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\DA_internship\csv_files\cities.csv")
-people = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\DA_internship\csv_files\people.csv")
-restaurants = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\DA_internship\csv_files\restaurants.csv")
-orders = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\DA_internship\csv_files\orders_with_nulls.csv")
-dishes = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\DA_internship\csv_files\dishes.csv", encoding='cp1252')
-order_items = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\DA_internship\csv_files\order_items.csv")
-city_market_metrics = pd.read_csv(r"C:\Users\masa.gacevic\Desktop\DA_internship\csv_files\city_market_metrics_with_nulls.csv")
+from load_data import (
+    cities,
+    restaurants,
+    orders,
+    dishes,
+    city_market_metrics
+)
 
-#Correlation matrix for restaurants and its numeric features
-#Cuisine category id is not importand but it is kept
-#very low correlation due to AI generated data
-restaurant_analysis = restaurants[['cuisine_category_id', 'total_orders_count', 'number_of_dishes', 'average_rating']]
-correlation_matrix_r = restaurant_analysis.corr()
+project_dir = Path(__file__).resolve().parent.parent
+output_dir = project_dir / 'outputs'
 
-plt.figure(figsize=(6,4))
-sns.heatmap(correlation_matrix_r, annot = True, cmap="seismic", vmax=1, vmin=-1)
-plt.title("Restaurant features correlation matrix")
-plt.tight_layout()
-plt.show()
+def save_plot(filename):
+    plt.tight_layout()
+    plt.savefig(output_dir / filename, dpi=300, bbox_inches='tight')
+    plt.show()
+    plt.close()
 
-#Correlaion matrix for numeric features within City Market Metrics table
-#Slighlty higher correlation between average order value and inflation rate
-city_mm_analysis = city_market_metrics[['avg_order_value_eur', 'total_orders_count', 'inflation_rate_percent', 'avg_delivery_time_minutes', 'delivery_cost_per_km_eur']]
-correlation_matrix_cmm = city_mm_analysis.corr()
 
-plt.figure(figsize=(6,4))
-sns.heatmap(correlation_matrix_cmm, annot = True, cmap="coolwarm", vmax=1, vmin=-1)
-plt.title("City market metrics features correlation matrix")
-plt.tight_layout()
-plt.show()
+def plot_correlation_matrix(data, title, filename, cmap="seismic"):
+    correlation_matrix = data.corr()
 
-#Correlation matrix for numeric features for ordes
-#delivery fee and order amount are correlated but there is no exact pattern, as delivery fee is not always proportional to order amount
-orders_analysis = orders[['order_amount_eur', 'delivery_fee_eur', 'discount_eur', 'delivery_time_minutes', 'customer_rating']]
-correlation_matrix_o = orders_analysis.corr()
+    plt.figure(figsize=(6, 4))
 
-plt.figure(figsize=(6,4))
-sns.heatmap(correlation_matrix_o, annot = True, cmap="PiYG", vmax=1, vmin=-1)
-plt.title("Order features correlation matrix")
-plt.tight_layout()
-plt.show()
+    sns.heatmap(
+        correlation_matrix,
+        annot=True,
+        cmap=cmap,
+        vmax=1,
+        vmin=-1
+    )
 
-#Correlation matrix for numeric features for dishes
-#Cuisine category id is not importand
-#Low correlation among data
-dishes_analysis = dishes[['cuisine_category_id', 'popularity_score', 'price_eur']]
-correlation_matrix_d = dishes_analysis.corr()
+    plt.title(title)
 
-plt.figure(figsize=(6,4))
-sns.heatmap(correlation_matrix_d, annot = True, cmap="seismic", vmax=1, vmin=-1)
-plt.title("Dish features correlation matrix")
-plt.tight_layout()
-plt.show()
+    save_plot(filename)
 
-#Merging table Cities with City Market Metrics to showcase further correlation within atributes
-#Correlation between population and unemployment rate is negative, which is expected, as bigger cities have more job opportunities
-merged_df = pd.merge(cities, city_market_metrics, on='city_id', how='left')
-#print(merged_df.columns)
-useful_features = merged_df[['population', 'avg_order_value_eur', 'inflation_rate_percent', 'unemployment_rate_percent']]
-correlation_matrix_merged = useful_features.corr()
-plt.figure(figsize=(6,4))
-sns.heatmap(correlation_matrix_merged, annot = True, cmap="seismic", vmax=1, vmin=-1)
-plt.title("Merged cities and city market metrics correlation")
-plt.tight_layout()
-plt.show()
 
-#Scatterplot regarding population and unemployment rate
-#Not very helpful, but it is expected that bigger cities have lower unemployment rate
-plt.figure(figsize=(9,6))
-sns.scatterplot(data = merged_df, x='population', y='unemployment_rate_percent')
-plt.title('Population vs Unemployment Rate')
-plt.xlabel('Population')
-plt.ylabel('Unemployment Rate (%)')
-plt.show()
+def plot_scatterplot(data, x, y, title, xlabel, ylabel, filename):
+    plt.figure(figsize=(9, 6))
 
-#Scatter plot regarding dish prices and popularity
-#All over the place
-plt.figure(figsize=(9,6))
-sns.scatterplot(data = dishes, x='price_eur', y='popularity_score')
-plt.title('Popularity and prices')
-plt.xlabel('Popularity')
-plt.ylabel('Prices in eur')
-plt.show()
+    sns.scatterplot(data=data, x=x, y=y)
 
-customer_analysis = orders.groupby('customer_id').agg(total_orders = ('order_id', 'nunique'), avg_delivery_time = ('delivery_time_minutes', 'mean')).reset_index()
-customer_analysis = customer_analysis.dropna(subset=['total_orders', 'avg_delivery_time'])
+    plt.title(title)
+    plt.xlabel(xlabel)
+    plt.ylabel(ylabel)
 
-print(customer_analysis.head())
+    save_plot(filename)
 
-correlation = customer_analysis['total_orders'].corr(customer_analysis['avg_delivery_time'], method='pearson')
 
-print(f"Number of customers: {len(customer_analysis)}")
-print(f"Pearson correlation: {correlation:.4f}")
+def analyze_restaurants():
+    # Cuisine category id is not important but it is kept.
+    # Very low correlation due to AI-generated data.
+
+    restaurant_analysis = restaurants[
+        [
+            'cuisine_category_id',
+            'total_orders_count',
+            'number_of_dishes',
+            'average_rating'
+        ]
+    ]
+
+    plot_correlation_matrix(
+        restaurant_analysis,
+        "Restaurant features correlation matrix",
+        "restaurant_features_correlation_matrix.png"
+    )
+
+
+def analyze_city_market_metrics():
+
+    # Slightly higher correlation between average order value
+    # and inflation rate.
+
+    city_mm_analysis = city_market_metrics[
+        [
+            'avg_order_value_eur',
+            'total_orders_count',
+            'inflation_rate_percent',
+            'avg_delivery_time_minutes',
+            'delivery_cost_per_km_eur'
+        ]
+    ]
+
+    plot_correlation_matrix(
+        city_mm_analysis,
+        "City market metrics features correlation matrix",
+        "city_market_metrics_correlation_matrix.png",
+        cmap="coolwarm"
+    )
+
+
+def analyze_orders():
+    # Delivery fee and order amount are correlated,
+    # but there is no exact pattern, as delivery fee
+    # is not always proportional to order amount.
+
+    orders_analysis = orders[
+        [
+            'order_amount_eur',
+            'delivery_fee_eur',
+            'discount_eur',
+            'delivery_time_minutes',
+            'customer_rating'
+        ]
+    ]
+
+    plot_correlation_matrix(
+        orders_analysis,
+        "Order features correlation matrix",
+        "order_features_correlation_matrix.png",
+        cmap="PiYG"
+    )
+
+
+def analyze_dishes():
+
+    # Cuisine category id is not important.
+    # Low correlation among data.
+
+    dishes_analysis = dishes[
+        [
+            'cuisine_category_id',
+            'popularity_score',
+            'price_eur'
+        ]
+    ]
+
+    plot_correlation_matrix(
+        dishes_analysis,
+        "Dish features correlation matrix",
+        "dish_features_correlation_matrix.png"
+    )
+
+
+def analyze_cities_and_market_metrics():
+
+    # Merge Cities with City Market Metrics to showcase
+    # further correlations within attributes.
+    # Correlation between population and unemployment rate is negative,
+    # which is expected, as bigger cities have more job opportunities.
+
+    merged_df = pd.merge(
+        cities,
+        city_market_metrics,
+        on='city_id',
+        how='left'
+    )
+
+    useful_features = merged_df[
+        [
+            'population',
+            'avg_order_value_eur',
+            'inflation_rate_percent',
+            'unemployment_rate_percent'
+        ]
+    ]
+
+    plot_correlation_matrix(
+        useful_features,
+        "Merged cities and city market metrics correlation",
+        "merged_cities_city_market_metrics_correlation_matrix.png"
+    )
+
+    return merged_df
+
+
+def analyze_population_and_unemployment(merged_df):
+
+    # Not very helpful, but it is expected that bigger cities
+    # have lower unemployment rates.
+
+    plot_scatterplot(
+        merged_df,
+        x='population',
+        y='unemployment_rate_percent',
+        title='Population vs Unemployment Rate',
+        xlabel='Population',
+        ylabel='Unemployment Rate (%)',
+        filename='population_vs_unemployment_rate_scatterplot.png'
+    )
+
+
+def analyze_dish_prices_and_popularity():
+
+    # Data points are scattered without a clear pattern.
+
+    plot_scatterplot(
+        dishes,
+        x='price_eur',
+        y='popularity_score',
+        title='Popularity and prices',
+        xlabel='Price (EUR)',
+        ylabel='Popularity Score',
+        filename='dish_prices_vs_popularity_scatterplot.png'
+    )
+
+def analyze_customer_orders_and_delivery():
+
+    customer_analysis = orders.groupby('customer_id').agg(
+        total_orders=('order_id', 'nunique'),
+        avg_delivery_time=('delivery_time_minutes', 'mean')
+    ).reset_index()
+
+    customer_analysis = customer_analysis.dropna(
+        subset=['total_orders', 'avg_delivery_time']
+    )
+
+    print("\nCustomer analysis:")
+    print(customer_analysis.head())
+
+    correlation = customer_analysis['total_orders'].corr(
+        customer_analysis['avg_delivery_time'],
+        method='pearson'
+    )
+
+    print(f"Number of customers: {len(customer_analysis)}")
+    print(f"Pearson correlation: {correlation:.4f}")
+
+def main():
+    # Correlation matrices
+    analyze_restaurants()
+    analyze_city_market_metrics()
+    analyze_orders()
+    analyze_dishes()
+
+    # Cities and market metrics
+    merged_df = analyze_cities_and_market_metrics()
+
+    # Scatterplots
+    analyze_population_and_unemployment(merged_df)
+    analyze_dish_prices_and_popularity()
+
+    # Customer analysis
+    analyze_customer_orders_and_delivery()
+
+    print("\nCorrelation analysis completed successfully.")
+
+
+if __name__ == "__main__":
+    main()
