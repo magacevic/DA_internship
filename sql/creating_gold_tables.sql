@@ -126,6 +126,12 @@ add customer_total_transactions INT,
     owner_total_transactions INT;
 
 alter table gold.FactOrder
+drop column
+    customer_total_transactions,
+    driver_total_transactions,
+    owner_total_transactions;
+
+alter table gold.FactOrder
 add constraint FK_FactOrder_DimRestaurant
 foreign key (restaurant_id)
 references gold.DimRestaurant(restaurant_id);

@@ -222,10 +222,7 @@ begin
         delivery_fee_eur,
         discount_eur,
         delivery_time_minutes,
-        average_rating,
-        customer_total_transactions,
-        driver_total_transactions,
-        owner_total_transactions
+        average_rating
     )
     select
         o.order_id,
@@ -241,10 +238,7 @@ begin
         o.delivery_fee_eur,
         o.discount_eur,
         o.delivery_time_minutes,
-        r.average_rating,
-        p_customer.total_transactions,
-        p_driver.total_transactions,
-        p_owner.total_transactions
+        r.average_rating
     from silver.orders o
     join silver.restaurants r
         on o.restaurant_id = r.restaurant_id
